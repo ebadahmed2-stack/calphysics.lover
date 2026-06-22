@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cal Physics Lover | Ultimate Portal</title>
+    <script src="https://jsdelivr.net" id="MathJax-script" async></script>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #060414 0%, #0c082b 100%);
+            --panel-bg: rgba(22, 16, 51, 0.65);
+            --border-glow: rgba(168, 85, 247, 0.4);
+            --accent-glow: #a855f7;
+            --accent-gradient: linear-gradient(90deg, #a855f7, #6366f1);
+            --text-main: #f3e8ff;
+            --text-dim: #a78bfa;
+            --input-bg: #05030f;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glow);
+            padding: 40px;
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(168, 85, 247, 0.15);
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 0 0 5px 0;
+            background: linear-gradient(to right, #f472b6, #a855f7, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.05em;
+        }
+
+        p.tagline {
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        .api-container {
+            margin-bottom: 30px;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px dashed rgba(168, 85, 247, 0.3);
+        }
+        .api-input {
+            width: 100%;
+            padding: 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 8px;
+            color: white;
+            box-sizing: border-box;
+            font-size: 0.9rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+            padding-bottom: 15px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid transparent;
+            color: var(--text-dim);
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: rgba(168, 85, 247, 0.1);
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .textarea-container {
+            position: relative;
+            background: var(--input-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 140px;
+            padding: 16px;
+            padding-right: 60px;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 1rem;
+            resize: none;
+            box-sizing: border-box;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .voice-btn {
+            position: absolute; right: 15px; bottom: 15px; width: 44px; height: 44px;
+            border-radius: 50px; background: rgba(147, 51, 234, 0.2); border: 1px solid var(--border-glow);
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+        .voice-btn.listening { background: #ef4444 !important; }
+
+        .action-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+        .output-panel {
+            margin-top: 35px;
+            background: rgba(5, 3, 15, 0.9);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 25px;
+            display: none;
+        }
+
+        .output-header { font-size: 1.2rem; font-weight: 700; margin-bottom: 15px; border-bottom: 1px solid rgba(168, 85, 247, 0.2); padding-bottom: 10px; }
+        .solution-text { font-size: 1.05rem; line-height: 1.6; color: #e2e8f0; white-space: pre-wrap; }
+
+        .search-bar {
+            width: 100%; padding: 14px; background: var(--input-bg);
+            border: 1px solid var(--border-glow); border-radius: 12px; color: white;
+            font-size: 1rem; box-sizing: border-box; margin-bottom: 20px;
+        }
+
+        .formula-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 15px;
+        }
+        @media(max-width: 600px) { .formula-grid { grid-template-columns: 1fr; } }
+
+        .formula-card {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 15px; border-radius: 12px;
+        }
+        .formula-title { font-weight: 700; color: var(--text-dim); margin-bottom: 5px; }
+
+        .calc-container {
+            max-width: 400px; margin: 0 auto; background: var(--input-bg);
+            padding: 20px; border-radius: 20px; border: 1px solid var(--border-glow);
+        }
+        .calc-screen {
+            width: 100%; height: 60px; background: rgba(0,0,0,0.4); border: 1px solid rgba(168,85,247,0.2);
+            border-radius: 10px; color: white; text-align: right; padding: 15px;
+            font-size: 1.5rem; box-sizing: border-box; margin-bottom: 15px;
+        }
+        .calc-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+        }
+        .calc-btn {
+            padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid transparent;
+            color: white; font-size: 1.1rem; font-weight: 600; border-radius: 8px; cursor: pointer;
+        }
+        .calc-btn:hover { background: rgba(168, 85, 247, 0.2); }
+        .calc-btn.op { color: #a855f7; }
+        .calc-btn.eq { background: var(--accent-gradient); }
+
+        .footer {
+            margin-top: 40px; text-align: center; color: rgba(243, 232, 255, 0.4);
+            font-size: 0.9rem; border-top: 1px solid rgba(168, 85, 247, 0.1); width: 100%; max-width: 900px; padding-top: 20px;
+        }
+        .footer span { color: var(--text-dim); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h1>CAL PHYSICS LOVER</h1>
+    <p class="tagline">The Ultimate Basic & Advanced Physics Suite</p>
+
+    <div class="api-container">
+        <input type="password" id="apiKey" class="api-input" placeholder="Paste your free Gemini API Key here to enable the Solver...">
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('solver')">Physics Question Solver</button>
+        <button class="tab-btn" onclick="switchTab('formulas')">All Formulas Finder</button>
+        <button class="tab-btn" onclick="switchTab('calculator')">Scientific Calculator</button>
+    </div>
+
+    <!-- OPTION 1: SOLVER -->
+    <div id="solver" class="tab-content active">
+        <div class="textarea-container">
+            <textarea id="question" placeholder="Type or voice dictation basic physics, thermodynamics, relativity, quantum questions..."></textarea>
+            <button class="voice-btn" id="voiceBtn" onclick="toggleVoiceTyping()">
+                <svg style="fill:white; width:20px; height:20px;" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+            </button>
+        </div>
+        <button class="action-btn" onclick="askPhysicsAI()">Execute Math & Step Breakdown</button>
+
+        <div id="outputPanel" class="output-panel">
+                    <div class="output-header">⚡ Step-by-Step Processing Stack</div>
+            <div id="solutionText" class="solution-text"></div>
+        </div>
+    </div>
+
+    <!-- OPTION 2: FORMULA FINDER -->
+    <div id="formulas" class="tab-content">
+        <input type="text" id="formulaSearch" class="search-bar" placeholder="Search formulas (e.g., gravity, velocity, quantum)..." oninput="filterFormulas()">
+        <div class="formula-grid" id="formulaGrid">
+            <div class="formula-card" data-tags="kinematics velocity basic">
+                <div class="formula-title">Velocity Equation</div>
+                <div>\(v = v_0 + at\)</div>
+            </div>
+            <div class="formula-card" data-tags="kinematics distance basic">
+                <div class="formula-title">Displacement Formula</div>
+            <div class="output-header">⚡ Step-by-Step Processing Stack</div>
+            <div id="solutionText" class="solution-text"></div>
+        </div>
+    </div>
+
+    <!-- OPTION 2: FORMULA FINDER -->
+    <div id="formulas" class="tab-content">
+        <input type="text" id="formulaSearch" class="search-bar" placeholder="Search formulas (e.g., gravity, velocity, quantum)..." oninput="filterFormulas()">
+        <div class="formula-grid" id="formulaGrid">
+            <div class="formula-card" data-tags="kinematics velocity basic">
+                <div class="formula-title">Velocity Equation</div>
+                <div>\(v = v_0 + at\)</div>
+            </div>
+            <div class="formula-card" data-tags="kinematics distance basic">
+                <div class="formula-title">Displacement Formula</div>
